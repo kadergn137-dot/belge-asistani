@@ -3,7 +3,7 @@ import type { ChangeEvent, DragEvent } from 'react'
 import * as pdfjsLib from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { analyzeText } from './analyze'
-import type { Analysis, Finding } from './analyze'
+import type { Analysis, Group } from './analyze'
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl
 
@@ -15,7 +15,7 @@ function FindingSection({
 }: {
   title: string
   icon: string
-  items: Finding[]
+  items: Group[]
 }) {
   return (
     <div>
@@ -26,10 +26,19 @@ function FindingSection({
         <p className="empty">Bulunamadı.</p>
       ) : (
         <div className="grid">
-          {items.map((item, i) => (
-            <div className="card" key={i}>
-              <div className="value">{item.value}</div>
-              <div className="ctx">…{item.context}…</div>
+          {items.map((item) => (
+            <div className="card" key={item.value}>
+              <div className="value">
+                {item.value}
+                {item.contexts.length > 1 && (
+                  <span className="badge">{item.contexts.length} yerde</span>
+                )}
+              </div>
+              {item.contexts.map((c, i) => (
+                <div className="ctx" key={i}>
+                  …{c}…
+                </div>
+              ))}
             </div>
           ))}
         </div>
