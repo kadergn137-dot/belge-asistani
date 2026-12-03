@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# Belge Asistanı
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+PDF belgelerden tarihleri, tutarları ve önemli ifadeleri otomatik bulan bir web uygulaması.
 
-Currently, two official plugins are available:
+**Canlı demo:** https://belge-asistani-kader.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Hangi sorunu çözüyor?
 
-## React Compiler
+Fatura, sözleşme ve resmî yazılar uzun ve karmaşıktır. İnsanlar son ödeme tarihi veya toplam tutar gibi kritik bilgileri sayfalar arasında aramak zorunda kalır. Belge Asistanı bu bilgileri otomatik bulup, bulunduğu cümleyle birlikte listeler.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Nasıl çalışır?
 
-## Expanding the Oxlint configuration
+1. Kullanıcı bir PDF seçer.
+2. PDF.js kütüphanesi dosyadaki metni sayfa sayfa çıkarır.
+3. Kural tabanlı analiz (regex ve anahtar kelime araması) tarihleri, tutarları ve önemli ifadeleri bulur.
+4. Her bulgu, çevresindeki metinle birlikte gösterilir. Kullanıcı sonucu kendisi doğrulayabilir.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Gizlilik
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+Dosya yalnızca kullanıcının tarayıcısında işlenir. Sunucuya gönderilmez, hiçbir yerde saklanmaz. Projede API anahtarı veya üçüncü taraf servis yoktur.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Önemli not
+
+Bu uygulama yapay zekâ kullanmaz. Sonuçlar desen aramasıyla üretilir ve hatalı veya eksik olabilir. Hukuki veya finansal karar vermek için kullanılmamalıdır. Önemli kararlardan önce orijinal belge kontrol edilmelidir.
+
+## Kullanılan teknolojiler
+
+- React, TypeScript, Vite
+- PDF.js (`pdfjs-dist` 4.10.38)
+- Vercel (yayın), GitHub (kaynak kod)
+
+## Bilinen sınırlar
+
+- Taranmış (resim hâlindeki) PDF'lerden metin çıkarılamaz. Bu sürümde OCR yoktur. Uygulama bu durumda kullanıcıyı uyarır.
+- Tutar bulma yalnızca TL ve ₺ biçimlerini tanır.
+- Tarih bulma `gg.aa.yyyy` biçimini tanır.
+
+## Karşılaşılan sorunlar ve çözümleri
+
+- **`a.toHex is not a function` hatası:** PDF.js'in en yeni sürümü bazı tarayıcılarda çöküyordu. Hatanın gerçek mesajını ekrana yazdırarak kaynağı buldum, kütüphaneyi 4.10.38 sürümüne sabitleyerek çözdüm.
+- **Bozuk Türkçe metin:** Chrome'un otomatik çevirisi sayfadaki yazıyı bozuyordu. `index.html` içinde `lang="tr"` ve `translate="no"` ayarlayarak çözdüm.
+
+## Yerelde çalıştırma
+
+    npm install
+    npm run dev
+
+## Gelecek planları
+
+- Belgeye soru sorma
+- Sonuçları TXT veya PDF olarak dışa aktarma
+- Birden fazla belge karşılaştırma
