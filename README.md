@@ -9,6 +9,15 @@ PDF belgelerden tarihleri, tutarları ve önemli ifadeleri otomatik bulan bir we
 Fatura, sözleşme ve resmî yazılar uzun ve karmaşıktır. İnsanlar son ödeme tarihi veya toplam tutar gibi kritik bilgileri sayfalar arasında aramak zorunda kalır. Belge Asistanı bu bilgileri otomatik bulup, bulunduğu cümleyle birlikte listeler.
 
 ## Nasıl çalışır?
+## Ekran görüntüleri
+
+![Ana ekran](ekran1.png)
+
+![Analiz sonuçları](ekran2.png)
+
+![Çıkarılan metin](ekran3.png)
+
+![Çıkarılan metin](ekran4.png)
 
 1. Kullanıcı bir PDF seçer.
 2. PDF.js kütüphanesi dosyadaki metni sayfa sayfa çıkarır.
