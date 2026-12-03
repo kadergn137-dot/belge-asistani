@@ -7,6 +7,49 @@ import type { Analysis, Group } from './analyze'
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl
 
+// Tek bir bulgu kartı: tıklayınca tam cümle ve sayfa açılır
+function FindingCard({ item }: { item: Group }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <div
+      className={`card clickable ${open ? 'open' : ''}`}
+      role="button"
+      tabIndex={0}
+      onClick={() => setOpen(!open)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          setOpen(!open)
+        }
+      }}
+    >
+      <div className="value">
+        {item.value}
+        {item.details.length > 1 && (
+          <span className="badge">{item.details.length} yerde</span>
+        )}
+        <span className="arrow">{open ? '▲' : '▼'}</span>
+      </div>
+
+      {item.details.map((d, i) =>
+        open ? (
+          <div className="full" key={i}>
+            <span className="pagetag">Sayfa {d.page}</span>
+            {d.sentence}
+          </div>
+        ) : (
+          <div className="ctx" key={i}>
+            …{d.context}…
+          </div>
+        )
+      )}
+
+      {!open && <div className="more">Tam cümleyi görmek için tıkla</div>}
+    </div>
+  )
+}
+
 // Bir grup bulguyu kartlar olarak gösteren component
 function FindingSection({
   title,
@@ -27,19 +70,7 @@ function FindingSection({
       ) : (
         <div className="grid">
           {items.map((item) => (
-            <div className="card" key={item.value}>
-              <div className="value">
-                {item.value}
-                {item.contexts.length > 1 && (
-                  <span className="badge">{item.contexts.length} yerde</span>
-                )}
-              </div>
-              {item.contexts.map((c, i) => (
-                <div className="ctx" key={i}>
-                  …{c}…
-                </div>
-              ))}
-            </div>
+            <FindingCard key={item.value} item={item} />
           ))}
         </div>
       )}
@@ -105,7 +136,6 @@ function App() {
     }
   }
 
-  // Hem "dosya seç" hem "sürükle-bırak" aynı fonksiyonu kullanır
   function handleFile(selected: File | undefined) {
     if (!selected) return
 
