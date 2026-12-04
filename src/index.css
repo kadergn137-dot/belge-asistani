@@ -308,3 +308,163 @@ details pre {
   font-size: 0.72rem;
   font-weight: 700;
 }
+
+/* Son ödeme tarihi kutusu */
+.due {
+  padding: 18px 20px;
+  border-radius: 12px;
+  margin: 18px 0;
+  border: 1px solid transparent;
+}
+
+.due-blue {
+  background: var(--blue-bg);
+  color: var(--blue);
+  border-color: #bfdbfe;
+}
+
+.due-amber {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border-color: #fde68a;
+}
+
+.due-red {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.due-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.due-sub {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* Çıkarılan metin alanı */
+.text-details {
+  margin-top: 28px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fafaff;
+}
+
+.text-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.text-details pre {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 400px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 18px;
+  }
+
+  .due {
+    padding: 14px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}/* Son ödeme tarihi kutusu */
+.due {
+  padding: 18px 20px;
+  border-radius: 12px;
+  margin: 18px 0;
+  border: 1px solid transparent;
+}
+
+.due-blue {
+  background: var(--blue-bg);
+  color: var(--blue);
+  border-color: #bfdbfe;
+}
+
+.due-amber {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border-color: #fde68a;
+}
+
+.due-red {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.due-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.due-sub {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* Çıkarılan metin alanı */
+.text-details {
+  margin-top: 28px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fafaff;
+}
+
+.text-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.text-details pre {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 400px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 18px;
+  }
+
+  .due {
+    padding: 14px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
